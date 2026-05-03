@@ -1,0 +1,222 @@
+.budget-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fcfcfc;
+  padding-bottom: 80px; /* space for bottom nav and ad */
+}
+
+.budget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.budget-header .title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #555;
+}
+
+.header-icon {
+  font-size: 20px;
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.date-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 15px;
+  padding: 8px 15px;
+  background-color: var(--primary-light);
+  border-radius: 8px;
+  color: #888;
+}
+
+.date-display {
+  font-weight: 600;
+  color: #333;
+}
+
+.date-range {
+  font-weight: normal;
+  font-size: 12px;
+  color: #888;
+}
+
+.budget-summary-card {
+    margin: 0 15px 15px 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid var(--primary-light);
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-label {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.summary-value {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.summary-value.income {
+    color: #2ecc71;
+}
+
+.copy-last-month-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+    border: 1px dashed var(--primary-color);
+    background: none;
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copy-last-month-btn:active {
+    background-color: #fff8eb;
+    transform: scale(0.98);
+}
+
+.budget-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.budget-row {
+  padding: 12px 15px;
+  border-bottom: 1px solid #f5f5f5;
+  background-color: #fff;
+  transition: background-color 0.2s;
+}
+
+.budget-row.clickable:active {
+    background-color: #fafafa;
+}
+
+.budget-row-main {
+  display: flex;
+  align-items: center;
+}
+
+.cat-icon {
+  width: 40px;
+  font-size: 22px;
+  display: flex;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.cat-info {
+  flex: 1;
+}
+
+.cat-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cat-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.cat-budget-text {
+  font-size: 14px;
+  color: #999;
+}
+
+.progress-container {
+  height: 6px;
+  background-color: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.cat-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #999;
+}
+
+.spent-text {
+    font-weight: 500;
+}
+
+.row-chevron {
+    color: #ddd;
+    margin-left: 10px;
+}
+
+.budget-divider {
+    height: 10px;
+    background-color: #f8f8f8;
+}
+
+.ad-banner {
+    position: fixed;
+    bottom: 60px; /* Above bottom nav */
+    left: 0;
+    right: 0;
+    background-color: #000;
+    color: #fff;
+    padding: 10px 15px;
+}
+
+.ad-content {
+    display: flex;
+    align-items: center;
+}
+
+.ad-text {
+    flex: 1;
+    margin-left: 12px;
+}
+
+.ad-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ad-desc {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.ad-btn {
+    background-color: #fff;
+    color: #000;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 700;
+}

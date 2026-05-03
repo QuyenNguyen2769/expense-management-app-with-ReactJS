@@ -1,0 +1,57 @@
+.amount-input-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 20px;
+    box-sizing: border-box;
+}
+
+.amount-label {
+    font-weight: bold;
+    color: #333;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.amount-input-box {
+    background-color: #fce8d8;
+    padding: 8px 12px;
+    border-radius: 8px;
+    flex-grow: 1;
+    display: flex;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.amount-input-field {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    width: 100%;
+}
+
+/* Ẩn các nút lên xuống của thẻ input number */
+.amount-input-field::-webkit-outer-spin-button,
+.amount-input-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.amount-input-field[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.amount-currency {
+    color: #888;
+    font-size: 16px;
+    font-weight: bold;
+    width: auto;
+    text-align: right; /* Changed to right because it's at the end */
+    flex-shrink: 0;
+    white-space: nowrap;
+}

@@ -1,0 +1,277 @@
+GIAI ĐOẠN 1: KHỞI TẠO DỰ ÁN
+
+Prompt 1: Tạo project React + Vite
+Bạn là chuyên gia reactjs,hãy tạo một dự án React JS sử dụng Vite. Tên project: DOAN_QUANLYCHITIEU.
+Cài thêm các thư viện: react-icons, recharts.
+Cấu trúc theo mô hình MVP (Model - View - Presenter):
+- src/models/
+- src/views/pages/
+- src/views/components/
+- src/presenters/
+
+Prompt 2: Thiết kế giao diện khung chính (Mobile Frame)
+
+Tạo giao diện ứng dụng mobile giả lập trên web (mobile frame ở giữa màn hình, có viền bo tròn giống điện thoại).
+Gồm 2 phần:
+1. Vùng nội dung (content-area) chiếm hầu hết màn hình
+2. Thanh điều hướng dưới cùng (BottomNav) gồm 5 tab: Nhập vào, Lịch, Báo cáo, Ngân sách, Khác
+Sử dụng react-icons (FaPen, FaCalendarAlt, FaClock, FaArchive, FaEllipsisH).
+Màu chủ đề mặc định: cam (#ff8c00), dùng CSS variable --primary-color.
+
+
+GIAI ĐOẠN 2: XÂY DỰNG CÁC MODEL (DỮ LIỆU)
+
+Prompt 3: Tạo TransactionModel
+
+Tạo file src/models/TransactionModel.js - singleton class, lưu trữ giao dịch vào localStorage.
+Các method:
+- getAll(): trả về tất cả giao dịch (luôn đọc lại từ localStorage)
+- saveTransaction(transaction): lưu giao dịch mới, dispatch event 'transactionChanged'
+- getTransactionsByDate(dateString): lọc theo ngày (YYYY-MM-DD)
+- getTransactionsByMonth(year, month): lọc theo tháng
+- getTransactionsByYear(year): lọc theo năm
+Mỗi transaction có: { id, date, type ('expense'/'income'), amount, note, categoryId }
+
+
+Prompt 4: Tạo CategoryModel
+
+Tạo file src/models/CategoryModel.js - singleton class, chứa danh sách danh mục cố định.
+15 danh mục chi tiêu (expense): Ăn uống, Chi tiêu hàng ngày, Quần áo, Mỹ phẩm, Phí giao lưu, Y tế, Giáo dục, Tiền điện, Đi lại, Phí liên lạc, Tiền nhà, Mua đồ dùng, Túi vợ, Nguy hiểm, Thuê phòng học.
+7 danh mục thu nhập (income): Tiền lương, Tiền phụ cấp, Tiền thưởng, Thu nhập phụ, Đầu tư, Thu nhập tạm thời, Tiền chung.
+Mỗi danh mục có: { id, name, icon (tên react-icon), color }.
+Methods: getCategories(type), addCategory(), updateCategory(), deleteCategory(), reorderCategories().
+
+Prompt 5: Tạo LanguageModel (Đa ngôn ngữ Việt - Anh)
+
+Tạo file src/models/LanguageModel.js - hỗ trợ 2 ngôn ngữ: 'vi' và 'en'.
+Lưu ngôn ngữ hiện tại vào localStorage key 'app_language'.
+Chứa object translations với tất cả các key dịch cho:
+- Tên danh mục (cat_food, cat_daily, cat_clothes...)
+- Các từ chung (back, save, cancel, delete, total, expense, income, balance, date...)
+- Tên tab (tab_input, tab_calendar, tab_report, tab_budget, tab_other)
+- Trang nhập (category, note, amount_placeholder, save_success)
+- Báo cáo (monthly, yearly, no_data, analysis)
+- Ngân sách (budget_limit, remaining, spent, total_budget, copy_last_month)
+- Trang khác (basic_settings, recurring, change_theme, report_year, help, about, language, currency)
+- Cài đặt (management, system, delete_all, confirm_delete_title, confirm_delete_msg)
+Methods: getCurrentLanguage(), setLanguage(lang), translate(key).
+
+
+Prompt 6: Tạo CurrencyModel (Đa tiền tệ VND - USD)
+
+Tạo file src/models/CurrencyModel.js - hỗ trợ 2 loại tiền: VND và USD.
+Lưu vào localStorage key 'app_currency'.
+VND: { code: 'VND', symbol: 'đ', symbolPosition: 'suffix', locale: 'vi-VN' }
+USD: { code: 'USD', symbol: '$', symbolPosition: 'prefix', locale: 'en-US' }
+Methods: getCurrentCurrency(), setCurrency(code), formatAmount(amount) - định dạng số có dấu phân cách hàng nghìn và ký hiệu tiền tệ.
+
+Prompt 7: Tạo BalanceModel, BudgetModel, ThemeModel
+
+BalanceModel (src/models/BalanceModel.js):
+- Lưu số dư ban đầu vào localStorage key 'initial_balance'
+- Methods: getInitialBalance(), saveInitialBalance(amount) - dispatch event 'balanceChanged'
+
+BudgetModel (src/models/BudgetModel.js):
+- Lưu ngân sách theo tháng vào localStorage key 'budgets'
+- Mỗi budget: { categoryId, amount, month (YYYY-MM) }
+- Methods: getBudgetsByMonth(monthStr), saveBudget(budget), deleteBudget(categoryId, monthStr), copyFromPreviousMonth(currentMonth)
+
+ThemeModel (src/models/ThemeModel.js):
+- 12 theme màu: cam, đỏ, hồng, tím, xanh dương, xanh lá, vàng, nâu, xám, đen, gradient cam-hồng, gradient xanh-tím
+- Lưu vào localStorage key 'app_theme'
+- Methods: getThemes(), getCurrentTheme(), setTheme(themeId), applyTheme() - cập nhật CSS variable --primary-color
+
+
+GIAI ĐOẠN 3: XÂY DỰNG TRANG NHẬP LIỆU (INPUT)
+
+Prompt 8: Tạo các component nhập liệu
+
+Tạo các component cho trang nhập liệu. Đảm bảo 3 dòng Ngày/Ghi chú/Chi tiêu thẳng hàng tuyệt đối:
+- Container: width 100%, padding 10px 20px, box-sizing border-box
+- Label: width 80px, flex-shrink 0, font-weight bold
+
+1. TransactionToggle: 2 nút "Chi tiêu" / "Thu nhập", nút active có màu chủ đề + bo tròn pill.
+2. DateSelector: Nhãn "Ngày" + khung ngày (nền #f2f2f7, bo tròn 8px, icon lịch FaCalendarAlt, nút ‹ › chuyển ngày, input type="date" ẩn phủ lên để chọn ngày).
+3. NoteInput: Nhãn "Ghi chú" + ô input text trong suốt, placeholder màu #ccc.
+4. AmountInput: Nhãn "Chi tiêu" hoặc "Thu nhập" (động theo loại) + ô input number nền cam nhạt (#fce8d8, bo tròn 8px) + hậu tố ".000 đ" (VND) hoặc "$" (USD) dùng CurrencyModel.
+5. CategorySelector: Grid 5 cột hiển thị icon + tên danh mục từ CategoryModel, item được chọn có viền màu chủ đề.
+6. SaveButton: Nút bo tròn pill, màu chủ đề, text "Lưu Chi tiêu" / "Lưu Thu nhập".
+
+
+Prompt 9: Tạo InputPresenter và InputView
+
+InputPresenter (src/presenters/InputPresenter.jsx):
+- State: type('expense'), note(''), amount(''), categoryId('1'), nhận currentDate từ App.jsx
+- formatDatetoString(dateObj): hiển thị ngày theo ngôn ngữ (VD: "02/05/2026 (Thứ 7)" hoặc "May 02, 2026 (Sat)")
+- handleSaveTransaction: lọc ký tự không phải số, lưu qua TransactionModel.saveTransaction(), alert thành công, reset form
+
+InputView (src/views/pages/InputView.jsx):
+- Gom: TransactionToggle -> DateSelector -> divider -> NoteInput -> divider -> AmountInput -> divider -> CategorySelector -> SaveButton
+
+
+GIAI ĐOẠN 4: XÂY DỰNG TRANG LỊCH (CALENDAR)
+
+Prompt 10: Tạo CalendarView và CalendarPresenter
+
+CalendarGrid component:
+- Lưới lịch tháng 7 cột (CN T2 T3 T4 T5 T6 T7)
+- Mỗi ô ngày hiển thị: số ngày + tổng thu (text xanh) + tổng chi (text đỏ) nếu có giao dịch
+- Ngày hiện tại có viền tròn highlight màu chủ đề
+- Click vào ngày chọn ngày đó
+
+CalendarView: Header nút ‹ › chuyển tháng + hiển thị "MM/YYYY" + CalendarGrid + danh sách giao dịch ngày được chọn (TransactionList)
+
+CalendarPresenter: Quản lý state tháng hiện tại, lấy dữ liệu từ TransactionModel.getTransactionsByMonth()
+
+GIAI ĐOẠN 5: XÂY DỰNG TRANG BÁO CÁO (REPORT)
+
+Prompt 11: Tạo ReportView và ReportPresenter
+
+ReportView:
+- Header: nút ‹ › chuyển tháng, hiển thị khoảng thời gian (01/05 - 31/05)
+- ReportToggle: 2 tab "Hàng Tháng" / "Hàng Năm" (bo tròn, tab active có màu chủ đề)
+- ReportSummary: 3 dòng - Thu nhập (xanh lá), Chi tiêu (đỏ), Tổng (đen), dùng CurrencyModel.formatAmount()
+- TransactionList: Nhóm giao dịch theo ngày, mỗi item: icon danh mục (tròn, nền màu) + tên danh mục + ghi chú + số tiền (thu xanh, chi đỏ)
+
+ReportPresenter: useCallback fetchData tính tổng thu/chi theo tháng. useEffect lắng nghe event 'transactionChanged' để auto-refresh.
+
+GIAI ĐOẠN 6: XÂY DỰNG TRANG NGÂN SÁCH (BUDGET)
+
+Prompt 12: Tạo BudgetView và BudgetPresenter
+
+BudgetSummary component:
+- Tổng ngân sách tháng + đã chi + còn lại
+- Progress bar tổng (gradient xanh -> vàng -> đỏ khi gần hết)
+- Danh sách từng danh mục: icon + tên + hạn mức + đã chi + progress bar riêng
+- Nút "Sao chép thiết lập tháng trước" (copyFromPreviousMonth)
+- Click vào item mở BudgetSettingsPage chỉnh sửa hạn mức
+
+BudgetSettingsPage: Form nhập hạn mức cho từng danh mục (input number + nút Lưu/Xóa)
+
+BudgetPresenter: Lấy budget theo tháng từ BudgetModel, tính tổng đã chi từ TransactionModel, merge 2 nguồn dữ liệu.
+
+GIAI ĐOẠN 7: XÂY DỰNG TRANG KHÁC (OTHER) VÀ CÁC TRANG CON
+
+Prompt 13: Tạo OtherPage
+
+OtherPage (src/views/pages/OtherPage.jsx):
+Header: "Khác" + nút "Trợ giúp" bên phải.
+Menu dạng danh sách nhóm (settings-group), mỗi item có icon (màu chủ đề) + label + mũi tên FaChevronRight:
+- Nhóm 1: Cài đặt cơ bản -> navigate('basic_settings')
+- Nhóm 2: Chi phí cố định và thu nhập định kì -> navigate('recurring_list')
+- Nhóm 3: Thay đổi màu chủ đề -> navigate('theme_settings')
+- Nhóm 4: Báo cáo trong năm -> navigate('yearly_report'), Báo cáo toàn kỳ -> navigate('full_period_report')
+- Nhóm 5: Trợ giúp, Thông tin ứng dụng, Thay đổi ngôn ngữ, Thay đổi tiền tệ
+
+Prompt 14: Tạo BasicSettingsView + InitialBalancePage
+
+BasicSettingsView: Trang cài đặt cơ bản.
+- Mục "QUẢN LÝ THU CHI": Thiết lập số dư ban đầu (hiển thị giá trị hiện tại), Quản lý danh mục
+- Mục "HỆ THỐNG": Xóa tất cả dữ liệu (confirm dialog trước khi xóa)
+
+InitialBalancePage: Form nhập số dư ban đầu.
+- Header: Hủy | "Số dư ban đầu" | Lưu (hỗ trợ song ngữ)
+- Input số tiền lớn giữa màn hình (font-size 42px, font-weight 700)
+- Ký hiệu tiền tệ tự động: nếu VND thì "đ" ở sau, nếu USD thì "$" ở trước (dùng CurrencyModel.getCurrentCurrency())
+- Nút xóa FaTimesCircle + dòng hướng dẫn bên dưới
+
+Prompt 15: Tạo CategoryManagementPage + CreateCategoryPage
+
+CategoryManagementPage: Quản lý danh mục.
+- 2 tab: Chi tiêu / Thu nhập
+- Danh sách danh mục hiện có (icon + tên + nút sửa/xóa)
+- Nút (+) thêm danh mục mới -> navigate('create_category')
+
+CreateCategoryPage: Form tạo danh mục.
+- Input tên danh mục
+- Grid chọn icon từ bộ react-icons có sẵn
+- Grid chọn màu (12 màu tròn)
+- Nút Lưu
+
+Prompt 16: Tạo ThemeSettingsPage + LanguageSettingsPage + CurrencySettingsPage
+
+ThemeSettingsPage: Grid 3 cột ô tròn 12 màu, ô đang chọn có dấu ✓, click thay đổi --primary-color ngay lập tức.
+
+LanguageSettingsPage: 2 option (Tiếng Việt + English), option đang chọn có dấu ✓, khi chọn lưu vào LanguageModel.
+
+CurrencySettingsPage: 2 option (đ VND + $ USD), khi chọn $ tất cả số tiền chuyển sang hiển thị $, ngược lại.
+
+Prompt 17: Tạo HelpPage + AboutPage
+
+HelpPage: FAQ dạng accordion (click mở/đóng), các câu hỏi thường gặp song ngữ Việt-Anh.
+
+AboutPage: Logo ứng dụng (bo tròn, file logo.avif với fallback) + tên app "Sổ thu chi MoneyNote" + phiên bản + 4 mục thông tin (Điều khoản sử dụng, Chính sách bảo mật, Website, GitHub) -> click vào mở StaticContentPage hiển thị nội dung chi tiết song ngữ.
+
+GIAI ĐOẠN 8: BÁO CÁO NÂNG CAO
+
+Prompt 18: Tạo YearlyReportView (Báo cáo trong năm)
+
+Trang báo cáo năm sử dụng recharts (BarChart, ResponsiveContainer):
+- Header: < Khác | "Báo cáo trong năm"
+- Year selector: nút ‹ › chuyển năm, hiển thị "2026 (01/01 - 31/12)"
+- 3 tab: Chi tiêu / Thu nhập / Tổng (report-type-tabs)
+- Biểu đồ cột BarChart 12 tháng (trục X: T1-T12, màu cột theo loại)
+- Dùng ResponsiveContainer width="100%" aspect={1.5} để tránh lỗi width/height = -1
+- Bảng tổng kết: Tổng + Trung bình
+- Danh sách chi tiết giao dịch theo năm (filter + sort)
+
+QUAN TRỌNG: Lọc giao dịch bằng t.date.split('-') để lấy năm/tháng, KHÔNG dùng new Date() vì sẽ bị lỗi timezone.
+Dữ liệu transactions được truyền từ App.jsx qua props.
+
+Prompt 19: Tạo FullPeriodReportView (Báo cáo toàn kỳ)
+
+Trang tóm tắt tài chính toàn thời gian:
+- Header: < Khác | "Báo cáo toàn kỳ"
+- Card 1 (bo tròn 16px, shadow): Thu nhập tổng | Chi tiêu tổng | Tổng (thu - chi) - dùng CurrencyModel.formatAmount()
+- Card 2: Số dư ban đầu + Tổng tài sản (số dư ban đầu + thu nhập - chi tiêu, in đậm)
+- Props: transactions (array), initialBalance (number)
+- Hỗ trợ song ngữ qua LanguageModel
+
+GIAI ĐOẠN 9: KẾT NỐI DỮ LIỆU TOÀN CỤC (App.jsx)
+
+Prompt 20: Cập nhật App.jsx - State toàn cục và đồng bộ dữ liệu
+
+Trong App.jsx, thêm:
+1. State toàn cục:
+   - const [transactions, setTransactions] = useState([]);
+   - const [expenseCategories, setExpenseCategories] = useState([]);
+   - const [incomeCategories, setIncomeCategories] = useState([]);
+   - const [initialBalance, setInitialBalance] = useState(BalanceModel.getInitialBalance());
+
+2. useEffect lắng nghe sự kiện:
+   - window.addEventListener('transactionChanged', fetchData)
+   - window.addEventListener('categoryChanged', fetchData)
+   - window.addEventListener('balanceChanged', fetchData)
+   - Cleanup: removeEventListener trong return
+
+3. fetchData():
+   - const trans = await TransactionModel.getAll();
+   - const expCats = CategoryModel.getCategories('expense');  // KHÔNG PHẢI getCategoriesByType
+   - const incCats = CategoryModel.getCategories('income');
+   - setTransactions([...trans]);  // Spread để force re-render
+   - setExpenseCategories([...expCats]);
+   - setIncomeCategories([...incCats]);
+   - setInitialBalance(BalanceModel.getInitialBalance());
+
+4. Truyền props cho report views:
+   - <YearlyReportView transactions={transactions} onBack={...} />
+   - <FullPeriodReportView transactions={transactions} initialBalance={initialBalance} onBack={...} />
+
+5. Thêm 'yearly_report', 'full_period_report' vào danh sách ẩn BottomNav
+
+6. Điều hướng: activeTab state quyết định trang nào hiển thị
+
+GIAI ĐOẠN 10: TINH CHỈNH GIAO DIỆN
+
+Prompt 21: CSS chung cho các trang settings/detail
+
+CSS class dùng chung cho tất cả trang con (settings, reports):
+- .settings-detail-page: position absolute, top 0, left 0, z-index 200, width 100%, height 100vh, background #f2f2f7
+- .settings-detail-header: display flex, align-items center, justify-content space-between, padding 12px 15px, background #fff, border-bottom
+- .header-left: màu chủ đề, cursor pointer (chứa icon FaChevronLeft + text "Khác")
+- .header-title: font-weight 600, text-align center, flex 1
+- .settings-detail-content: flex 1, overflow-y auto, padding 20px
+
+Đảm bảo mọi trang input thẳng hàng:
+- Container: width 100%, padding 10px 20px, box-sizing border-box
+- Label: width 80px, flex-shrink 0

@@ -1,0 +1,59 @@
+.bottom-nav-container {
+    background-color: #fcfcfc;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 10px;
+    padding-bottom: 25px; /* Dành chỗ cho vạch đen iOS */
+    position: relative;
+    /* Khớp với bo góc dưới của mobile-frame */
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}
+
+.bottom-nav-tabs {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s;
+    flex: 1;
+}
+
+.nav-tab:hover {
+    color: #555;
+}
+
+.nav-icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.nav-tab span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Trạng thái dang chọn (Màu cam) */
+.nav-tab.active {
+    color: var(--primary-color);
+}
+
+/* Vạch đen home ở đáy màn hình iOS */
+.ios-home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 5px;
+    background-color: #000;
+    border-radius: 100px;
+}

@@ -1,0 +1,74 @@
+.calendar-grid-container {
+    flex: 1; /* Lấp đầy khoảng trống còn lại */
+    padding: 0;
+    margin-top: 10px;
+}
+
+.calendar-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.header-cell {
+    text-align: center;
+    padding: 8px 0;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.header-cell.saturday { color: #4fc3f7; }
+.header-cell.sunday { color: #ff4d4f; }
+
+.calendar-body {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.day-cell {
+    height: 65px;
+    border-right: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.day-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.day-number {
+    font-size: 13px;
+    color: #333;
+}
+
+.muted .day-number {
+    color: #ccc;
+}
+
+.saturday-text .day-number {
+    color: #4fc3f7;
+}
+
+.sunday-text .day-number {
+    color: #ff4d4f;
+}
+
+.real-today .day-number {
+    color: #ff9800; /* Orange color for real today */
+    font-weight: bold;
+}
+
+.selected {
+    background-color: #fff3e0;
+    border-radius: 4px;
+}
+
+.selected .day-number {
+    font-weight: bold;
+    color: #222;
+}

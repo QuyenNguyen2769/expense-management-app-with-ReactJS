@@ -1,0 +1,200 @@
+.theme-settings-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: #f9f9f9;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.theme-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background-color: #fff;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  color: #ff8c00; /* Will be updated by CSS variable in future */
+  color: var(--primary-color);
+  font-size: 17px;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.header-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: #333;
+}
+
+.theme-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background-color: #fff;
+  border-top: 0.5px solid #eee;
+  border-bottom: 0.5px solid #eee;
+}
+
+.carousel-arrow {
+  color: #ccc;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.theme-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+.preview-container {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.preview-mockup {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+/* Mockup Components */
+.mock-toggle {
+  display: flex;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  width: 200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mock-btn {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mock-btn.active {
+  color: #fff;
+}
+
+.mock-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.mock-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+  width: 70px;
+}
+
+.mock-value-box {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.mock-value-box.highlight {
+  justify-content: flex-start;
+}
+
+.mock-amount {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.mock-currency {
+  font-size: 18px;
+  color: #999;
+}
+
+.mock-input-placeholder {
+  color: #ccc;
+  font-size: 16px;
+}
+
+.mock-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+  margin: 20px 0 15px;
+}
+
+.mock-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.mock-cat-item {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.mock-cat-item.active {
+  border: 2px solid #ccc;
+}
+
+.mock-cat-icon {
+  font-size: 22px;
+  color: #ff8c00;
+}
+
+.mock-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.mock-pagination .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.apply-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}

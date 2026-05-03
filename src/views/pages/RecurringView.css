@@ -1,0 +1,195 @@
+.recurring-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: #f2f2f7; /* Light grey background */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.recurring-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background-color: #fff;
+  border-bottom: 0.5px solid #d1d1d6;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  color: var(--primary-color); /* Orange text */
+  font-size: 16px;
+  width: 25%;
+  cursor: pointer;
+}
+
+.back-icon {
+  font-size: 20px;
+  margin-right: 3px;
+}
+
+/* Segmented Control */
+.segmented-control {
+  display: flex;
+  background-color: #efeff4;
+  padding: 2px;
+  border-radius: 8px;
+  width: 50%;
+}
+
+.segment {
+  flex: 1;
+  border: none;
+  padding: 6px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  color: #8e8e93; /* Grey text */
+  text-align: center;
+}
+
+.segment.active {
+  background-color: var(--primary-color); /* Orange background */
+  color: #fff; /* White text */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.segment.empty {
+    cursor: default;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 25%;
+}
+
+/* Orange Save Text */
+.save-text-ios {
+  color: var(--primary-color);
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.save-text-ios.disabled {
+    color: #c7c7cc;
+    cursor: default;
+}
+
+/* List Groups */
+.recurring-content {
+  flex: 1;
+  padding: 20px 15px;
+  overflow-y: auto;
+}
+
+.ios-list-group {
+  background-color: #fff;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-bottom: 0.5px solid #f2f2f7;
+}
+
+.input-row:last-child {
+  border-bottom: none;
+}
+
+.input-row .label {
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+}
+
+.input-row input {
+  flex: 1;
+  border: none;
+  text-align: right; /* Placeholder on right */
+  font-size: 16px;
+  outline: none;
+  color: #000;
+}
+
+/* Hide spin buttons (arrows) for number inputs */
+.input-row input[type=number]::-webkit-inner-spin-button, 
+.input-row input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+.input-row input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-row input::placeholder {
+  color: #c7c7cc;
+}
+
+.row-right {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.date-trigger {
+  min-height: 44px; /* Đảm bảo vùng nhấn đủ lớn */
+}
+
+.date-input-hidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 5; /* Đảm bảo nằm trên cùng */
+}
+
+.cat-display {
+  display: flex;
+  align-items: center;
+}
+
+.cat-icon {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.value-text {
+  font-size: 16px;
+  color: #8e8e93;
+  margin-right: 5px;
+}
+
+.chevron {
+  font-size: 14px;
+  color: #c7c7cc;
+}
+
+.guidance-text {
+  padding: 0 5px 40px;
+  font-size: 14px;
+  color: #8e8e93;
+  line-height: 1.5;
+}

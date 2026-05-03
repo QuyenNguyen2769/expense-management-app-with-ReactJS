@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1775579367712",
+    "date": "2026-04-07",
+    "type": "expense",
+    "amount": 100000,
+    "note": "",
+    "categoryId": "1"
+  },
+  {
+    "id": "1775579374944",
+    "date": "2026-04-07",
+    "type": "income",
+    "amount": 5000000,
+    "note": "",
+    "categoryId": "inc_1"
+  },
+  {
+    "id": "1775579852661",
+    "date": "2026-04-07",
+    "type": "expense",
+    "amount": 50000,
+    "note": "an com",
+    "categoryId": "1"
+  },
+  {
+    "id": "1775579868926",
+    "date": "2026-04-07",
+    "type": "income",
+    "amount": 500000,
+    "note": "mẹ cho",
+    "categoryId": "inc_2"
+  }
+]

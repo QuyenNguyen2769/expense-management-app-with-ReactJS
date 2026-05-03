@@ -1,0 +1,50 @@
+.report-summary-container {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin: 10px 20px;
+    background-color: white;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-row.border-bottom {
+    border-bottom: 1px solid #eee;
+}
+
+.summary-col {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    flex: 1;
+}
+
+.summary-col.border-right {
+    border-right: 1px solid #eee;
+}
+
+.summary-col.full-width {
+    width: 100%;
+}
+
+.summary-label {
+    font-size: 13px;
+    color: #666;
+}
+
+.summary-val {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.expense-color {
+    color: #ff4d4f;
+}
+
+.income-color {
+    color: #4fc3f7;
+}

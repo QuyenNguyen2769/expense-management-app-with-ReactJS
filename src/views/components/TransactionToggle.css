@@ -1,0 +1,28 @@
+.transaction-toggle-container{
+    display: flex;
+    width: 250px; 
+    margin: 20px auto; 
+    background-color: #f0f0f4; 
+    border-radius: 12px;
+    padding: 4px;
+}
+.toggle-btn{
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    /* Để nền trong suốt để lộ màu xám của khung container */
+    background: transparent; 
+    color: #888888; 
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px; 
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.toggle-btn.active {
+  /* Đổi sang nền cam, chữ trắng */
+  background-color: var(--primary-color); 
+  color: #ffffff;
+  box-shadow: 0 2px 8px var(--primary-light);
+}
